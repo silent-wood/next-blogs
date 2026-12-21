@@ -30,6 +30,7 @@ const SLUGS: Record<string, string> = {
   工程化: "engineering",
   技术: "tech",
   随笔: "essay",
+  学习笔记: "study-notes",
 
   // —— 标签 ——
   事件: "event",
