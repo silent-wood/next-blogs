@@ -1,8 +1,8 @@
 ---
 title: React 批量更新与合成事件
-date: 2022-08-16
-category: React
-tags: [React, 事件]
+category: react
+tags: [react, event]
+summary: "分析 React 中 setState 的批量更新与异步特性，以及合成事件、DOM 事件流与事件处理函数的绑定方式。"
 ---
 
 - `State`的更新会被合并 当你调用 setState() 的时候，React 会把你提供的对象合并到当前的 state

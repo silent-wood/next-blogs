@@ -1,8 +1,8 @@
 ---
 title: Webpack Bundle 分析
-date: 2022-06-16
-category: 工程化
-tags: [Webpack]
+category: engineering
+tags: [webpack]
+summary: "通过分析 Webpack 打包产物，理解模块加载、CommonJS 与 ES Module 的兼容处理，以及打包文件的运行机制。"
 ---
 
 > 打包文件分析辅助 vscode 插件 `rm-js-comment`

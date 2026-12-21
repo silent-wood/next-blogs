@@ -19,7 +19,7 @@ export function GET() {
 
   const items = posts
     .map((post) => {
-      const url = `${base}/posts/${post.slug}`;
+      const url = `${base}/posts/${post.slug}/`;
       return [
         "    <item>",
         `      <title>${escapeXml(post.title)}</title>`,
@@ -38,7 +38,7 @@ export function GET() {
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>${escapeXml(siteConfig.name)}</title>
-    <link>${base}</link>
+    <link>${base}/</link>
     <description>${escapeXml(siteConfig.description)}</description>
     <language>zh-CN</language>
     <lastBuildDate>${new Date(posts[0]?.date ?? Date.now()).toUTCString()}</lastBuildDate>

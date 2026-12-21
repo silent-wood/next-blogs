@@ -1,12 +1,11 @@
 ---
 title: AI 双端点接入与 SSE 流式
-date: 2026-12-21
-category: 学习笔记
-tags: [AI]
-summary: "AI 知识库问答学习笔记：对比 DeepSeek 与 SiliconFlow 双端点分工及平台选型，串起密钥、env、数据库、冒烟、验收、排障六步接入全过程，拆解从向量检索到 SSE 流式生成的全链路，附 8 道自测题。"
+category: ai
+series: learning-notes
+seriesOrder: 1
+tags: [ai, rag, sse, deepseek, siliconflow]
+summary: "AI 知识库问答学习笔记：对比 DeepSeek 与 SiliconFlow 双端点分工及平台选型，梳理六步接入流程，拆解向量检索到 SSE 流式生成的全链路。"
 ---
-
-# 学习笔记 01 · AI 双端点接入与 SSE 流式
 
 > 对应 M4 知识库问答（方案 14/15）。关联决策：D-02 双端点解耦、D-03 SSE 选型、D-05 队列降级、D-06 pgvector 检索、D-08 失败回退。
 > 关联代码：`apps/api/src/modules/ai/`（ai-llm.service / ai.service / ingest / quota）、`apps/web/src/shared/api/`（ai.ts / sse.ts）。
@@ -180,11 +179,11 @@ NestJS 在中间做的是 **SSE 翻译器**：`streamAnswer` 消费 DeepSeek 上
 > 额度与赠送政策基于 2026-12 检索，平台活动随时调整，以注册当时页面实际展示为准。
 > 每步末尾附「📌 知识点」提示块；全文着重点（必须吃透）以 ⭐ 标出，汇总见第 6 步末尾。
 
-![六步总览](/images/posts/00-roadmap.svg)
+![六步总览](/images/posts/ai-dual-endpoint-sse/00-roadmap.svg)
 
 ### 第 1 步：密钥准备（注册 → 免费额度 → 拿 key）
 
-![密钥准备全景](/images/posts/01-keys.svg)
+![密钥准备全景](/images/posts/ai-dual-endpoint-sse/01-keys.svg)
 
 #### 1. 全景：两个账号、两把 key、互不通用
 
@@ -239,7 +238,7 @@ EMBEDDING_MODEL="BAAI/bge-m3"                     # 1024 维，对应方案 S-02
 
 ### 第 2 步：env 接线与 devMode 判定
 
-![env 接线与降级判定](/images/posts/02-env-wiring.svg)
+![env 接线与降级判定](/images/posts/ai-dual-endpoint-sse/02-env-wiring.svg)
 
 **加载规则**（`load-env.ts`，唯一入口）：`NODE_ENV=production` 只读 `.env.production`，其余只读 `.env`，两份文件互不兜底；`override: false` 使容器 / 平台 Secrets 注入的真实环境变量始终优先于文件值。
 
@@ -260,7 +259,7 @@ EMBEDDING_MODEL="BAAI/bge-m3"                     # 1024 维，对应方案 S-02
 
 ### 第 3 步：数据库前置
 
-![数据库前置](/images/posts/03-db-prereq.svg)
+![数据库前置](/images/posts/ai-dual-endpoint-sse/03-db-prereq.svg)
 
 **pgvector 不用手动开**：init 迁移第一行就是 `CREATE EXTENSION IF NOT EXISTS vector`——AI 域模型预先写进 schema，就是为了让首个 migration 把扩展一并装上。跑 `prisma migrate deploy` 即可。
 
@@ -277,7 +276,7 @@ EMBEDDING_MODEL="BAAI/bge-m3"                     # 1024 维，对应方案 S-02
 
 ### 第 4 步：curl 冒烟验 key
 
-![curl 冒烟](/images/posts/04-curl-smoke.svg)
+![curl 冒烟](/images/posts/ai-dual-endpoint-sse/04-curl-smoke.svg)
 
 「先 curl 后接线」的纪律：key 的问题（抄错、空格、未实名、余额为零）全部在**进业务代码之前**用两条 curl 排除掉——之后业务链路报错时，可以笃定问题在代码而不在 key。
 
@@ -298,7 +297,7 @@ curl https://api.siliconflow.cn/v1/embeddings \
 
 ### 第 5 步：两次验收点——「接入成功」的可观察定义
 
-![两次验收](/images/posts/05-acceptance.svg)
+![两次验收](/images/posts/ai-dual-endpoint-sse/05-acceptance.svg)
 
 **验收一 · 首次摄入**。上传后 `ai_documents` 先落 `processing`，任务进 ai-ingest 队列；未配 `REDIS_URL` 时队列整体降级，管线**在上传接口内同步执行**（D-05），接口返回即终态；配了 REDIS_URL 则由 Worker 异步消费，前端列表轮询状态。终态只有两个：`ready`（带 `chunkCount = N`）或 `failed`（带可读 `errorMessage`，扫描件抽不出文本也是这条路径）。肉眼验真向量：
 
@@ -314,7 +313,7 @@ SELECT vector_dims(embedding) FROM "ai_chunks" LIMIT 1;  -- 期待 1024
 
 ### 第 6 步：排障实录（接入过程真实踩的坑）
 
-![排障实录](/images/posts/06-troubleshooting.svg)
+![排障实录](/images/posts/ai-dual-endpoint-sse/06-troubleshooting.svg)
 
 按「症状 → 根因 → 修法」归档，全部来自 M4 施工当日实录（2026-12-18）：
 

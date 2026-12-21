@@ -1,9 +1,8 @@
 ---
 title: Webpack SplitChunks 分包策略
-date: 2022-07-06
-category: 工程化
-tags: [Webpack, SplitChunks]
-summary: "module2/module3 同理"
+category: engineering
+tags: [webpack, splitchunks]
+summary: "从代码分割的背景出发，讲解入口点分割、动态导入与懒加载，以及 SplitChunks 分包策略的配置和实践。"
 ---
 
 ## 代码分割

@@ -1,9 +1,8 @@
 ---
 title: 算法基础：大 O 与时间复杂度
-date: 2022-05-30
-category: 算法
-tags: [算法]
-summary: "度量一个程序的执行时间通常有两种方法："
+category: algorithm
+tags: [algorithm]
+summary: "从度量程序执行时间的事前估算方法切入，讲解大 O 表示法、常见时间复杂度与空间复杂度的分析思路。"
 ---
 
 **大 O 标识法和时间复杂度**  
@@ -63,4 +62,4 @@ let array = [12, 8, 14, 16, 1];
 ```
 
 - 冒泡排序
-  <img width="80%" src="../.vuepress/public/images/algorithm/bubble.png" />
+  <img width="80%" src="/images/notes/algorithm/bubble.png" />

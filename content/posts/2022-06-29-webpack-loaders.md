@@ -1,9 +1,8 @@
 ---
 title: Webpack Loader
-date: 2022-06-29
-category: 工程化
-tags: [Webpack, Loader]
-summary: "pitch 与 loader 本身方法的执行顺序图"
+category: engineering
+tags: [webpack, loader]
+summary: "讲解 Webpack Loader 的执行链路，包括 loader-runner、pitch 阶段、内联 loader 等特殊配置与执行顺序。"
 ---
 
 - 所谓的 loader 只是一个导出为函数的 JavaScript 模块。接收上一个 loader 产生的结果或者资源文件(resource file) 作为入参。也可以用多个 loader 函数组成 loader chain

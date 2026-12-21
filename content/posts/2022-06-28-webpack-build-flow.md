@@ -1,9 +1,8 @@
 ---
 title: Webpack 构建流程
-date: 2022-06-28
-category: 工程化
-tags: [Webpack]
-summary: "在项目目录下执行下面的命令"
+category: engineering
+tags: [webpack]
+summary: "从调试方式入手，结合 Tapable 事件流梳理 Webpack 从初始化参数、创建 Compiler 到完成编译的完整构建流程。"
 ---
 
 ## 调试 webpack

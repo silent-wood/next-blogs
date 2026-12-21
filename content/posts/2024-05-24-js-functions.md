@@ -1,9 +1,8 @@
 ---
 title: JavaScript 函数
-date: 2024-05-24
-category: JavaScript
-tags: [JavaScript]
-summary: "函数执行过程(https://www.yuque.com/silencewood/xdkhfx/ko82eh?singleDoc#)"
+category: javascript
+tags: [javascript]
+summary: "深入 JavaScript 函数的执行过程，从形参赋值、私有上下文、块级作用域到作用域链，理解闭包与变量查找。"
 ---
 
 ## 函数执行

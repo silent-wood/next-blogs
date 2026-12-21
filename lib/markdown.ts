@@ -1,4 +1,43 @@
 import { Marked, Renderer, type Tokens } from "marked";
+import hljs from "highlight.js/lib/core";
+import javascript from "highlight.js/lib/languages/javascript";
+import typescript from "highlight.js/lib/languages/typescript";
+import bash from "highlight.js/lib/languages/bash";
+import json from "highlight.js/lib/languages/json";
+import xml from "highlight.js/lib/languages/xml";
+import css from "highlight.js/lib/languages/css";
+import scss from "highlight.js/lib/languages/scss";
+import less from "highlight.js/lib/languages/less";
+import yaml from "highlight.js/lib/languages/yaml";
+import sql from "highlight.js/lib/languages/sql";
+import ini from "highlight.js/lib/languages/ini";
+
+// 只注册站内实际用到的语言（核心包 + 按需引入，避免把整包打进构建）
+hljs.registerLanguage("javascript", javascript);
+hljs.registerLanguage("typescript", typescript);
+hljs.registerLanguage("bash", bash);
+hljs.registerLanguage("json", json);
+hljs.registerLanguage("xml", xml);
+hljs.registerLanguage("css", css);
+hljs.registerLanguage("scss", scss);
+hljs.registerLanguage("less", less);
+hljs.registerLanguage("yaml", yaml);
+hljs.registerLanguage("sql", sql);
+hljs.registerLanguage("ini", ini);
+
+const LANGUAGE_ALIASES: Record<string, string> = {
+  js: "javascript",
+  jsx: "javascript",
+  ts: "typescript",
+  tsx: "typescript",
+  sh: "bash",
+  shell: "bash",
+  zsh: "bash",
+  html: "xml",
+  svg: "xml",
+  vue: "xml",
+  yml: "yaml",
+};
 
 export type TocItem = {
   id: string;
@@ -41,6 +80,14 @@ function escapeHtml(text: string): string {
 
 const marked = new Marked({ gfm: true, breaks: false });
 
+/** 正文中真正的一级标题（走 marked 的块级解析，不会把代码块里的 `# 注释` 当成 H1） */
+export function extractH1Headings(markdown: string): string[] {
+  return marked
+    .lexer(markdown)
+    .filter((token): token is Tokens.Heading => token.type === "heading" && token.depth === 1)
+    .map((heading) => stripInlineMarkdown(heading.text));
+}
+
 /**
  * 把 Markdown 渲染为 HTML，并抽出 h2 / h3 目录。
  *
@@ -75,17 +122,35 @@ export function renderMarkdown(markdown: string): RenderedMarkdown {
     }
 
     override code({ text, lang }: Tokens.Code): string {
-      const language = (lang ?? "").split(/\s+/)[0] ?? "";
+      // 兼容历史笔记里 `js{2,3,5}` 这类带高亮行号的围栏语言标记
+      const rawLanguage = (lang ?? "").trim().split(/\s+/)[0] ?? "";
+      const language = rawLanguage.replace(/\{.*$/, "").toLowerCase();
+      const hljsLanguage = language
+        ? LANGUAGE_ALIASES[language] ?? (hljs.getLanguage(language) ? language : null)
+        : null;
+      let highlighted: string;
+      if (hljsLanguage) {
+        try {
+          highlighted = hljs.highlight(text, {
+            language: hljsLanguage,
+            ignoreIllegals: true,
+          }).value;
+        } catch {
+          highlighted = escapeHtml(text);
+        }
+      } else {
+        highlighted = escapeHtml(text);
+      }
       const cls = language ? ` class="language-${language}"` : "";
       // 结构在构建期就定下来（语言标签 + 复制按钮），
       // 客户端只为 [data-copy] 挂一次事件委托，不做 DOM 改写。
       return (
         `<div class="code-block">` +
         `<div class="code-block-head">` +
-        `<span class="code-lang">${language || "text"}</span>` +
+        `<span class="code-lang">${escapeHtml(language || "text")}</span>` +
         `<button type="button" class="code-copy" data-copy>复制</button>` +
         `</div>` +
-        `<pre><code${cls}>${escapeHtml(text)}</code></pre>` +
+        `<pre><code${cls}>${highlighted}</code></pre>` +
         `</div>\n`
       );
     }
@@ -105,6 +170,22 @@ export function toPlainText(markdown: string): string {
     .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
     .replace(/^#{1,6}\s+/gm, "")
     .replace(/[*_>~|-]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+/**
+ * 用于站内搜索的纯文本：去掉 Markdown 标记与图片地址，但保留正文和代码内容。
+ * 与 toPlainText（阅读时长、旧摘要兜底，会整段丢弃代码）分开。
+ */
+export function toSearchText(markdown: string): string {
+  return markdown
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/^#{1,6}\s+/gm, "")
+    .replace(/^\s*```[^\n]*$/gm, " ")
+    .replace(/^\s*~~~[^\n]*$/gm, " ")
+    .replace(/[*_>~|]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
 }

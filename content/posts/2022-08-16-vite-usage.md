@@ -1,8 +1,8 @@
 ---
 title: Vite 使用要点
-date: 2022-08-16
-category: 工程化
-tags: [Vite]
+category: engineering
+tags: [vite]
+summary: "记录 Vite 使用中的两个常见技巧：用 glob 遍历文件夹，以及通过 css.preprocessorOptions 配置 Less 全局变量。"
 ---
 
 ## 遍历文件夹

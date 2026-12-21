@@ -1,8 +1,7 @@
 ---
 title: 把博客从平台搬回自己手里的第 300 天
-date: 2026-09-12
-category: 随笔
-tags: [写作, 独立站点, 长期主义, 备份]
+category: essay
+tags: [writing, indie-site, long-termism, backup]
 summary: 迁移那天我导出了 128 篇文章，也第一次认真读了那份服务条款。这篇记录从「寄人篱下」到「自己盖房子」的全过程，以及我为什么觉得这件事值得。
 cover: /images/posts/2026-09-12-blog-migration.svg
 pinned: true

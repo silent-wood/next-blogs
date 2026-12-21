@@ -1,9 +1,8 @@
 ---
 title: Vite 源码阅读
-date: 2022-06-02
-category: 工程化
-tags: [Vite, 源码]
-summary: "lib/server/middlewares/static.js"
+category: engineering
+tags: [vite, source-code]
+summary: "从启动 HTTP 服务器、esbuild 预构建依赖到拦截请求改写导入路径，逐步阅读 Vite 源码并实现一个简化版 CLI。"
 ---
 
 **步骤分析**

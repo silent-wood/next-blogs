@@ -1,9 +1,8 @@
 ---
 title: URL 到页面的过程
-date: 2025-07-23
-category: JavaScript
-tags: [浏览器, 网络]
-summary: "URI：统一资源标识符，URL和URN算是其子集"
+category: browser
+tags: [browser, network]
+summary: "从 URL 的组成与解析讲起，梳理 DNS、TCP、HTTP 请求到浏览器解析渲染的全过程，理解一次页面访问的完整链路。"
 ---
 
 <h3 id="sV5mX">URL解析</h3>

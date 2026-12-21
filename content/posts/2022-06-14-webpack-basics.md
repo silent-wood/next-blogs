@@ -1,9 +1,8 @@
 ---
 title: Webpack 基础使用
-date: 2022-06-14
-category: 工程化
-tags: [Webpack]
-summary: "webpack.config.js"
+category: engineering
+tags: [webpack]
+summary: "从安装、mode 配置和开发与生产环境差异讲起，介绍 Webpack 的基础配置与常见 loader、插件用法。"
 ---
 
 ## 介绍

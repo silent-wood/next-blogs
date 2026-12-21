@@ -1,0 +1,91 @@
+{
+  "categories": [
+    {
+      "id": "engineering",
+      "name": "工程化",
+      "description": "构建工具、打包器与前端工程化实践"
+    },
+    {
+      "id": "react",
+      "name": "React",
+      "description": "React 原理、组件与生态"
+    },
+    {
+      "id": "vue",
+      "name": "Vue",
+      "description": "Vue 架构、响应式与工程实践"
+    },
+    {
+      "id": "javascript",
+      "name": "JavaScript",
+      "description": "JavaScript 语言基础与核心机制"
+    },
+    {
+      "id": "browser",
+      "name": "浏览器",
+      "description": "浏览器渲染、网络与页面加载过程"
+    },
+    {
+      "id": "ai",
+      "name": "AI",
+      "description": "AI 应用开发、RAG 与大模型接入"
+    },
+    {
+      "id": "algorithm",
+      "name": "算法",
+      "description": "算法与数据结构基础"
+    },
+    {
+      "id": "essay",
+      "name": "随笔",
+      "description": "写作、独立站点与生活随笔"
+    }
+  ],
+  "series": [
+    {
+      "id": "learning-notes",
+      "name": "学习笔记",
+      "description": "按主题系统整理的学习笔记，按发布顺序编号。"
+    }
+  ],
+  "tags": [
+    { "id": "ai", "name": "AI" },
+    { "id": "ast", "name": "AST" },
+    { "id": "dom-diff", "name": "Dom Diff" },
+    { "id": "esbuild", "name": "ESBuild" },
+    { "id": "javascript", "name": "JavaScript" },
+    { "id": "loader", "name": "Loader" },
+    { "id": "webpack-plugin", "name": "Plugin" },
+    { "id": "react", "name": "React" },
+    { "id": "ref", "name": "Ref" },
+    { "id": "rollup", "name": "Rollup" },
+    { "id": "splitchunks", "name": "SplitChunks" },
+    { "id": "tapable", "name": "Tapable" },
+    { "id": "typescript", "name": "TypeScript" },
+    { "id": "vite", "name": "Vite" },
+    { "id": "vue3", "name": "Vue3" },
+    { "id": "webpack", "name": "Webpack" },
+    { "id": "event", "name": "事件" },
+    { "id": "event-loop", "name": "事件循环" },
+    { "id": "optimization", "name": "优化" },
+    { "id": "writing", "name": "写作" },
+    { "id": "frontend-architecture", "name": "前端架构" },
+    { "id": "responsive", "name": "响应式" },
+    { "id": "backup", "name": "备份" },
+    { "id": "plugin", "name": "插件" },
+    { "id": "browser", "name": "浏览器" },
+    { "id": "rendering", "name": "渲染原理" },
+    { "id": "source-code", "name": "源码" },
+    { "id": "indie-site", "name": "独立站点" },
+    { "id": "lifecycle", "name": "生命周期" },
+    { "id": "algorithm", "name": "算法" },
+    { "id": "component", "name": "组件" },
+    { "id": "component-library", "name": "组件库" },
+    { "id": "network", "name": "网络" },
+    { "id": "long-termism", "name": "长期主义" },
+    { "id": "rag", "name": "RAG" },
+    { "id": "sse", "name": "SSE" },
+    { "id": "deepseek", "name": "DeepSeek" },
+    { "id": "siliconflow", "name": "SiliconFlow" }
+  ]
+}

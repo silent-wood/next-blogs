@@ -1,8 +1,8 @@
 ---
 title: Rollup 插件机制
-date: 2022-07-12
-category: 工程化
-tags: [Rollup, 插件]
+category: engineering
+tags: [rollup, plugin]
+summary: "介绍 Rollup 插件的命名规范、常用属性，以及构建钩子与输出生成钩子的执行方式，帮助理解插件开发流程。"
 ---
 
 - `Rollup`是一个`JavaScript`模块打包器，可以将小块代码编译成大块复杂的代码，例如`library`或应用程序

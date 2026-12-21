@@ -1,9 +1,8 @@
 ---
 title: Webpack Tapable 事件流机制
-date: 2022-07-01
-category: 工程化
-tags: [Webpack, Tapable]
-summary: "Hook 类型可以分为同步Sync和异步Async,异步又分为并行和串行"
+category: engineering
+tags: [webpack, tapable]
+summary: "梳理 Tapable 的同步、异步钩子类型及其执行机制，理解 Webpack 如何通过事件流将插件串联到编译流程中。"
 ---
 
 ## webpack 的插件机制

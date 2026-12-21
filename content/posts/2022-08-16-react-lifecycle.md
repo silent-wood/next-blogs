@@ -1,8 +1,8 @@
 ---
 title: React 生命周期
-date: 2022-08-16
-category: React
-tags: [React, 生命周期]
+category: react
+tags: [react, lifecycle]
+summary: "通过手写实现梳理 React 生命周期的挂载与更新流程，重点说明 render、componentDidMount 在父子组件中的执行顺序。"
 ---
 
 ![生命周期](/images/notes/react/life-cycle.jpg)

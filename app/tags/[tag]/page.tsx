@@ -20,7 +20,7 @@ export async function generateMetadata(
   const { tag: slug } = await props.params;
   const taxon = getTagBySlug(slug);
   if (!taxon) return { title: "标签未找到" };
-  const posts = getPostsByTag(taxon.name);
+  const posts = getPostsByTag(taxon.id);
   return {
     title: `标签：${taxon.name}`,
     description: `标签「${taxon.name}」下的 ${posts.length} 篇文章。`,
@@ -32,7 +32,7 @@ export default async function TagPage(props: PageProps<"/tags/[tag]">) {
   const { tag: slug } = await props.params;
   const taxon = getTagBySlug(slug);
   if (!taxon) notFound();
-  const posts = getPostsByTag(taxon.name);
+  const posts = getPostsByTag(taxon.id);
   if (posts.length === 0) notFound();
 
   return (

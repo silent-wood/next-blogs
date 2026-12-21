@@ -1,8 +1,8 @@
 ---
 title: Vue3 特点及优势
-date: 2022-05-30
-category: Vue
-tags: [Vue3]
+category: vue
+tags: [vue3]
+summary: "梳理 Vue3 的模块拆分、Tree-shaking、自定义渲染器等特性，并对比命令式与声明式框架、编译时与运行时的区别。"
 ---
 
 - Vue3更注重模块上的拆分，在2.0中无法单独使用部分模块。需要完整的引入Vue,Vue3中模块之间耦合度低，模块可以独立使用。**拆分模块**

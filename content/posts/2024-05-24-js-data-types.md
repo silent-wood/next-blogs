@@ -1,9 +1,8 @@
 ---
 title: JavaScript 数据类型
-date: 2024-05-24
-category: JavaScript
-tags: [JavaScript]
-summary: "数据类型(https://www.yuque.com/silencewood/xdkhfx/dvcf35?singleDoc#)"
+category: javascript
+tags: [javascript]
+summary: "系统梳理 JavaScript 的基础数据类型与引用数据类型，并介绍对象、数组等类型在运算中的类型转换规则与示例。"
 ---
 
 ### 数据类型分类

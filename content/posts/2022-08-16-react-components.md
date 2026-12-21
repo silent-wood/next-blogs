@@ -1,8 +1,7 @@
 ---
 title: React 组件
-date: 2022-08-16
-category: React
-tags: [React, 组件]
+category: react
+tags: [react, component]
 summary: "当 React 元素为用户自定义组件时，它会将 JSX 所接收的属性（attributes）转换为单个对象传递给组件，这个对象被称之为 props"
 ---
 

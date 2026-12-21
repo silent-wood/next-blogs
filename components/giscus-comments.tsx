@@ -72,27 +72,16 @@ export function GiscusComments() {
     };
   }, [configured, repo, repoId, category, categoryId]);
 
+  // 未配置时不渲染整块内容，避免把开发者配置提示展示给读者
+  if (!configured) return null;
+
   return (
     <section aria-labelledby="comments-title">
       <p className="eyebrow" id="comments-title">
         评论 · COMMENTS
       </p>
 
-      {configured ? (
-        <div ref={containerRef} className="mt-4" />
-      ) : (
-        <div className="mt-4 space-y-2 rounded-xs bg-card px-5 py-7">
-          <p className="text-[13px] text-ink-muted">
-            评论由 Giscus 承载 · 需要 GitHub 账号登录
-          </p>
-          <p className="font-mono text-[11px] text-ink-faint">
-            站点不保存任何读者账号与凭证
-          </p>
-          <p className="font-mono text-[10px] text-ink-ghost">
-            未配置：在 lib/site.config.ts 填入 giscus 的 repo / repoId / category / categoryId
-          </p>
-        </div>
-      )}
+      <div ref={containerRef} className="mt-4" />
     </section>
   );
 }

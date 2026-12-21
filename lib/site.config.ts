@@ -42,6 +42,7 @@ export const siteConfig = {
     { label: "首页", href: "/" },
     { label: "归档", href: "/archive" },
     { label: "分类", href: "/categories" },
+    { label: "系列", href: "/series" },
     { label: "标签", href: "/tags" },
     { label: "关于", href: "/about" },
   ],
@@ -72,12 +73,6 @@ export const siteConfig = {
     categoryId: "",
   },
 
-  /** 第三方统计，留空则不注入任何脚本（默认保护读者隐私） */
-  analytics: {
-    provider: "" as "" | "vercel" | "umami" | "plausible",
-    scriptUrl: "",
-    websiteId: "",
-  },
 } as const;
 
 export type SiteConfig = typeof siteConfig;

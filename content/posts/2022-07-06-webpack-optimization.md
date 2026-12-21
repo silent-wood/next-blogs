@@ -1,9 +1,8 @@
 ---
 title: Webpack 优化
-date: 2022-07-06
-category: 工程化
-tags: [Webpack, 优化]
-summary: "指定extension之后可以不用在require或是import的时候加文件扩展名,会依次尝试添加扩展名进行匹配"
+category: engineering
+tags: [webpack, optimization]
+summary: "系统整理 Webpack 优化手段，包括缩小构建范围、模块解析配置、编译速度优化与构建产物体积优化等实践。"
 ---
 
 ## 缩小范围

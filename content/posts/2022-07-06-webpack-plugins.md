@@ -1,9 +1,8 @@
 ---
 title: Webpack 插件机制
-date: 2022-07-06
-category: 工程化
-tags: [Webpack, Plugin]
-summary: "Webpack 是基于插件的工作流程。Plugin(https://webpack.js.org/concepts/plugins/)"
+category: engineering
+tags: [webpack, webpack-plugin]
+summary: "介绍 Webpack 插件的基本概念与 apply 方法，梳理 Compiler、Compilation 等常用对象及其钩子的使用方式。"
 ---
 
 Webpack 是基于插件的工作流程。[Plugin](https://webpack.js.org/concepts/plugins/)  

@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCategories, getCategoryBySlug, getPostsByCategory } from "@/lib/posts";
+import { getLegacySlugs, getRedirectTarget } from "@/lib/redirects";
 import { alternatesFor } from "@/lib/seo";
+import { RedirectNotice } from "@/components/redirect-notice";
 
 export const dynamicParams = false;
 
@@ -11,7 +13,11 @@ export const dynamicParams = false;
  * 中文若直接进 URL，dev 下会被百分号编码，导致 Next 判定缺参数并 404。
  */
 export function generateStaticParams() {
-  return getCategories().map(({ slug }) => ({ category: slug }));
+  const slugs = new Set([
+    ...getCategories().map(({ slug }) => slug),
+    ...getLegacySlugs("/categories/"),
+  ]);
+  return [...slugs].map((category) => ({ category }));
 }
 
 export async function generateMetadata(
@@ -19,11 +25,21 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const { category: slug } = await props.params;
   const taxon = getCategoryBySlug(slug);
-  if (!taxon) return { title: "分类未找到" };
-  const posts = getPostsByCategory(taxon.name);
+  if (!taxon) {
+    const target = getRedirectTarget(`/categories/${slug}`);
+    if (!target) return { title: "分类未找到" };
+    return {
+      title: "分类页面已迁移",
+      robots: { index: false, follow: true },
+      alternates: alternatesFor(target),
+    };
+  }
+  const posts = getPostsByCategory(taxon.id);
   return {
     title: `分类：${taxon.name}`,
-    description: `「${taxon.name}」分类下的 ${posts.length} 篇文章。`,
+    description: taxon.description
+      ? `${taxon.description}（共 ${posts.length} 篇文章）`
+      : `「${taxon.name}」分类下的 ${posts.length} 篇文章。`,
     alternates: alternatesFor(`/categories/${slug}`),
   };
 }
@@ -33,8 +49,12 @@ export default async function CategoryPage(
 ) {
   const { category: slug } = await props.params;
   const taxon = getCategoryBySlug(slug);
-  if (!taxon) notFound();
-  const posts = getPostsByCategory(taxon.name);
+  if (!taxon) {
+    const target = getRedirectTarget(`/categories/${slug}`);
+    if (target) return <RedirectNotice to={target} title="分类页面已迁移" />;
+    notFound();
+  }
+  const posts = getPostsByCategory(taxon.id);
   if (posts.length === 0) notFound();
 
   return (
@@ -47,7 +67,9 @@ export default async function CategoryPage(
         <h1 className="mt-5 font-serif text-[36px] font-bold text-ink lg:text-[44px]">
           {taxon.name}
         </h1>
-        <p className="mt-3 text-[14px] text-ink-muted">{posts.length} 篇文章</p>
+        <p className="mt-3 text-[14px] text-ink-muted">
+          {posts.length} 篇文章{taxon.description ? ` · ${taxon.description}` : ""}
+        </p>
         <hr className="mt-8 border-line" />
       </header>
 

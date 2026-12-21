@@ -1,8 +1,8 @@
 ---
 title: Rollup 源码阅读
-date: 2022-07-12
-category: 工程化
-tags: [Rollup, 源码]
+category: engineering
+tags: [rollup, source-code]
+summary: "从 magic-string、AST 与作用域等前置知识入手，结合 acorn 解析流程阅读 Rollup 源码，理解模块分析与转换过程。"
 ---
 
 ## 前置知识

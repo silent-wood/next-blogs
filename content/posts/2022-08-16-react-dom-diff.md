@@ -1,8 +1,8 @@
 ---
 title: React Dom Diff 算法
-date: 2022-08-16
-category: React
-tags: [React, Dom Diff]
+category: react
+tags: [react, dom-diff]
+summary: "从同级对比、元素类型与 key 三个基本假设出发，讲解 React DOM Diff 算法的核心规则，并手写实现基础版本。"
 ---
 
 - 只对同级节点进行对比，如果 DOM 节点跨层级移动，则 React 不会复用

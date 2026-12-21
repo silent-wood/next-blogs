@@ -43,3 +43,6 @@ next-env.d.ts
 # workbuddy local project data
 .workbuddy/
 .docs/
+
+# pnpm local store
+.pnpm-store/

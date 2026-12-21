@@ -331,6 +331,62 @@ body {
   color: inherit;
 }
 
+/* highlight.js 令牌（代码块底色恒为深色，明暗主题共用一套语法配色） */
+.prose-editorial .hljs-comment,
+.prose-editorial .hljs-quote {
+  color: #93866e;
+  font-style: italic;
+}
+.prose-editorial .hljs-keyword,
+.prose-editorial .hljs-selector-tag,
+.prose-editorial .hljs-literal,
+.prose-editorial .hljs-section,
+.prose-editorial .hljs-doctag,
+.prose-editorial .hljs-type,
+.prose-editorial .hljs-name,
+.prose-editorial .hljs-strong {
+  color: #c792ea;
+}
+.prose-editorial .hljs-string,
+.prose-editorial .hljs-regexp,
+.prose-editorial .hljs-addition,
+.prose-editorial .hljs-attribute,
+.prose-editorial .hljs-meta .hljs-string {
+  color: #a5d6a7;
+}
+.prose-editorial .hljs-number,
+.prose-editorial .hljs-symbol,
+.prose-editorial .hljs-bullet,
+.prose-editorial .hljs-variable,
+.prose-editorial .hljs-template-variable,
+.prose-editorial .hljs-link,
+.prose-editorial .hljs-selector-attr,
+.prose-editorial .hljs-selector-pseudo {
+  color: #f0a35e;
+}
+.prose-editorial .hljs-title,
+.prose-editorial .hljs-title.function_,
+.prose-editorial .hljs-title.class_,
+.prose-editorial .hljs-built_in,
+.prose-editorial .hljs-builtin-name,
+.prose-editorial .hljs-meta {
+  color: #82aaff;
+}
+.prose-editorial .hljs-attr,
+.prose-editorial .hljs-property,
+.prose-editorial .hljs-params,
+.prose-editorial .hljs-selector-class,
+.prose-editorial .hljs-selector-id {
+  color: #e5c07b;
+}
+.prose-editorial .hljs-tag,
+.prose-editorial .hljs-deletion {
+  color: #e06c75;
+}
+.prose-editorial .hljs-emphasis {
+  font-style: italic;
+}
+
 /* 表格 */
 .prose-editorial table {
   width: 100%;

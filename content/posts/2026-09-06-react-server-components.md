@@ -1,8 +1,7 @@
 ---
 title: React Server Components 到底解决了什么问题
-date: 2026-09-06
-category: 技术
-tags: [React, TypeScript, 前端架构]
+category: react
+tags: [react, typescript, frontend-architecture]
 summary: RSC 常被当成「服务端渲染的升级版」，其实它解决的是另一个问题——组件对数据的依赖如何不打进客户端体积。
 ---
 

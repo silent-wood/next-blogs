@@ -27,7 +27,7 @@ export default function CategoriesPage() {
 
       <ul className="mt-2">
         {categories.map((category) => {
-          const latest = getPostsByCategory(category.name).slice(0, 3);
+          const latest = getPostsByCategory(category.id).slice(0, 3);
           return (
             <li key={category.name} className="border-b border-line py-6">
               <div className="flex items-baseline justify-between gap-4">
@@ -43,6 +43,11 @@ export default function CategoriesPage() {
                   {category.count} 篇
                 </span>
               </div>
+              {category.description && (
+                <p className="mt-2 text-[13px] leading-[1.7] text-ink-muted">
+                  {category.description}
+                </p>
+              )}
               <p className="mt-2 line-clamp-1 font-mono text-[11px] text-ink-faint">
                 {latest.map((post) => post.title).join(" / ")}
               </p>

@@ -1,9 +1,8 @@
 ---
 title: JavaScript 方法重写
-date: 2024-05-24
-category: JavaScript
-tags: [JavaScript]
-summary: "构造函数上是否有Symbol.hasInstanceSymbol.hasInstance用于判断某对象是否为某构造器的实例。因此你可以用它自定义 instanceof 操作符在某个…"
+category: javascript
+tags: [javascript]
+summary: "梳理 JavaScript 中数组、函数与对象常用方法的手写实现，包括 call、apply、bind、reduce 等，并总结 for...in 的注意点。"
 ---
 
 #### 数组

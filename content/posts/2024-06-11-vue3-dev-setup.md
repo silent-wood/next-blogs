@@ -1,9 +1,8 @@
 ---
 title: Vue3 开发环境配置
-date: 2024-06-11
-category: Vue
-tags: [Vue3]
-summary: "Vue3 中使用 pnpm workspace 来实现 monorepo (pnpm(https://pnpm.io/zh/)是快速、节省磁盘空间的包管理工具。主要采用符号链接的方…"
+category: vue
+tags: [vue3]
+summary: "记录如何用 pnpm workspace 搭建 Vue3 源码的 monorepo 开发环境，包括依赖安装、TypeScript 初始化与模块配置。"
 ---
 
 Vue3 中使用 `pnpm` `workspace` 来实现 `monorepo` ([pnpm](https://pnpm.io/zh/)是快速、节省磁盘空间的包管理工具。主要采用符号链接的方式管理模块)

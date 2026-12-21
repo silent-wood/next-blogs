@@ -1,9 +1,8 @@
 ---
 title: 浏览器渲染原理
-date: 2025-07-23
-category: JavaScript
-tags: [浏览器, 渲染原理]
-summary: "CRP关键渲染路径(https://developer.mozilla.org/zh-CN/docs/Web/Performance/Criticalrenderingpath)"
+category: browser
+tags: [browser, rendering]
+summary: "从 HTML 解析、样式计算、布局、分层、绘制到光栅化，逐阶段拆解浏览器渲染页面的完整流程与关键机制。"
 ---
 
 [CRP关键渲染路径](https://developer.mozilla.org/zh-CN/docs/Web/Performance/Critical_rendering_path)

@@ -1,8 +1,8 @@
 ---
 title: Rollup 使用
-date: 2022-07-12
-category: 工程化
-tags: [Rollup]
+category: engineering
+tags: [rollup]
+summary: "介绍 Rollup 打包 JavaScript 库的基本用法，涵盖配置文件、输出格式、Babel 支持以及常用插件的基础实践。"
 ---
 
 - [rollup js](https://rollupjs.org/guide/en)是下一代 JS 模块打包器

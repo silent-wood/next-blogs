@@ -131,6 +131,11 @@ jobs:
       # 于是本地和线上可能跑在不同版本上，而且完全无声。
       - run: pnpm install --frozen-lockfile
 
+      # 内容校验：frontmatter、分类/系列/标签 id、摘要、文件名、图片路径等
+      # 与 next build 共用 lib/posts.ts 的规则，放在 lint 前可以更早得到可读的错误列表。
+      - name: 内容校验
+        run: pnpm check:content
+
       # 【pnpm lint】执行 ESLint。
       # 注意 next build 内部也会做 TypeScript 类型检查，
       # 这一行只覆盖 ESLint 规则（含 next/core-web-vitals 的写法约束）。
@@ -160,6 +165,7 @@ jobs:
           test -f out/404.html            # 静态导出会生成 404 页
           test -f out/search-index.json   # 站内搜索的数据源
           test -d out/tags                # 动态路由是否真的生成了目录
+          test -d out/series              # 系列路由（learning-notes）是否生成
 
       # 【actions/configure-pages@v6】读取仓库的 Pages 配置（自定义域名、base path 等）。
       # outputs 里会给出 base_path / base_url 等值，供后续步骤使用；

@@ -1,9 +1,8 @@
 ---
 title: JavaScript 事件循环机制
-date: 2024-05-24
-category: JavaScript
-tags: [JavaScript, 事件循环]
-summary: "W3C事件循环(https://html.spec.whatwg.org/multipage/webappapis.html#event-loops) https://html.s…"
+category: javascript
+tags: [javascript, event-loop]
+summary: "从浏览器多进程架构出发，结合进程、线程与渲染流程，详细讲解浏览器事件循环的执行机制。"
 ---
 
 [W3C事件循环](https://html.spec.whatwg.org/multipage/webappapis.html#event-loops) https://html.spec.whatwg.org/multipage/webappapis.html#event-loops

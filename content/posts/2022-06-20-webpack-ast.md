@@ -1,9 +1,8 @@
 ---
 title: Webpack 与抽象语法树（AST）
-date: 2022-06-20
-category: 工程化
-tags: [Webpack, AST]
-summary: "这些工具的原理都是通过 JavaScript Parser  把代码转换为一颗抽象语法树，这棵树定义了代码的结构，通过操作这颗树可以精准定位到声明语句、赋值语句、运算语句等，实现对…"
+category: engineering
+tags: [webpack, ast]
+summary: "介绍抽象语法树（AST）的概念与常见 JavaScript 解析器，并说明如何通过解析和转换 AST 分析、优化并变更代码。"
 ---
 
 - 抽象语法树(Abstract Syntax Tree) 是源代码语法结构的一种抽象表示

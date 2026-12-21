@@ -1,9 +1,8 @@
 ---
 title: Vue3 响应式原理
-date: 2024-06-11
-category: Vue
-tags: [Vue3, 响应式]
-summary: "Coposition API 对Tree-shaking 更加友好，代码也更容易压缩。"
+category: vue
+tags: [vue3, responsive]
+summary: "对比 Vue2 的 Object.defineProperty 与 Vue3 的 Proxy，讲解响应式系统、Composition API 与 effect 的手写实现。"
 ---
 
 - 在Vue2中使用`Object.defineProperty`来进行数据劫持，需要对属性进行重写添加`getter` `setter` 方法。

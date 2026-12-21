@@ -6,10 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check:content": "tsx scripts/check-content.ts"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",
+    "highlight.js": "^11.13.0",
     "marked": "^18.0.13",
     "next": "16.3.5",
     "react": "19.2.8",
@@ -23,6 +25,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.3.5",
     "tailwindcss": "^4",
+    "tsx": "^4.23.16",
     "typescript": "^5"
   },
   "packageManager": "pnpm@11.15.0"

@@ -1,9 +1,8 @@
 ---
 title: Vue3 架构
-date: 2024-06-11
-category: Vue
-tags: [Vue3, 源码]
-summary: "Monorepo 是管理项目代码的一个方式，指在一个项目仓库(repo)中管理多个模块/包(package)。 Vue3 源码采用 monorepo 方式进行管理，将模块拆分到 p…"
+category: vue
+tags: [vue3, source-code]
+summary: "从 monorepo 管理方式与项目结构入手，讲解 Vue3 源码的模块划分、依赖组织，以及各核心包的职责与协作关系。"
 ---
 
 ## Monooepo 管理项目
